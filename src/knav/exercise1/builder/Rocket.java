@@ -1,5 +1,8 @@
 package knav.exercise1.builder;
 
+import static knav.Validation.requireAtLeast;
+import static knav.Validation.requireNonBlank;
+
 // 🚀
 public final class Rocket {
     private final String name;
@@ -18,11 +21,12 @@ public final class Rocket {
 
     @Override
     public String toString() {
-        return name + "(engines: " + engines + ", boosters: " + boosters + ", reusable: " + reusable + ", payload: " + payload + ")";
+        return name + " (engines: " + engines + ", boosters: " + boosters
+                + ", reusable: " + reusable + ", payload: " + payload + ")";
     }
 
     public static final class Builder {
-        private final String name; // needs to be provided
+        private final String name;
         private int engines = 1;
         private int boosters = 0;
         private boolean reusable = false;
@@ -52,7 +56,12 @@ public final class Rocket {
             return this;
         }
 
+        // checked after all steps, so an invalid rocket never exists
         public Rocket build() {
+            requireNonBlank(name, "name");
+            requireAtLeast(engines, 1, "engines");
+            requireAtLeast(boosters, 0, "boosters");
+            requireNonBlank(payload, "payload");
             return new Rocket(this);
         }
     }
