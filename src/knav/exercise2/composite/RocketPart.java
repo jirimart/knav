@@ -23,7 +23,7 @@ public abstract class RocketPart {
         return this == part;
     }
 
-    public void print() {
+    public final void print() {
         print("");
     }
 
